@@ -6,6 +6,7 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
+import java.time.LocalDateTime;
 import java.util.List;
 
 @RestController
@@ -45,6 +46,7 @@ public class BookingController {
                     booking.setEndDate(updatedBooking.getEndDate());
                     booking.setTotalPrice(updatedBooking.getTotalPrice());
                     booking.setStatus(updatedBooking.getStatus());
+                    booking.setUpdatedAt(LocalDateTime.now());
 
                     return ResponseEntity.ok(
                             bookingRepository.save(booking)

@@ -6,6 +6,7 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
+import java.time.LocalDateTime;
 import java.util.List;
 
 @RestController
@@ -43,6 +44,7 @@ public class ReviewController {
                     review.setUserId(updatedReview.getUserId());
                     review.setRating(updatedReview.getRating());
                     review.setComment(updatedReview.getComment());
+                    review.setUpdatedAt(LocalDateTime.now());
 
                     return ResponseEntity.ok(
                             reviewRepository.save(review)

@@ -6,6 +6,7 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
+import java.time.LocalDateTime;
 import java.util.List;
 
 @RestController
@@ -41,6 +42,7 @@ public class FavoriteController {
                 .map(favorite -> {
                     favorite.setUserId(updatedFavorite.getUserId());
                     favorite.setTerrainId(updatedFavorite.getTerrainId());
+                    favorite.setUpdatedAt(LocalDateTime.now());
 
                     return ResponseEntity.ok(
                             favoriteRepository.save(favorite)
